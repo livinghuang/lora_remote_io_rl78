@@ -2,17 +2,13 @@
 #include "r_cg_userdefine.h"
 
 // ===== 內部靜態狀態 =====
-static size_t g_rxlen = 0;
-
 static const char *g_model = "SQIO6I2O";
 static const char *g_fw = "1.0.0";
-
-static uint32_t t_last_hb = 0;
-static uint8_t last_in = 0xFF; // 上次輸入狀態（for URC）
 // ===== UART 送出一行  "text\r\n" =====
 static void at_puts(const char *s)
 {
   uart_sent_at_command_response(MESSAGE_AT_COMMAND_RESPONSE, s);
+  uart0_tx_check_and_start();
 }
 
 // --- 小工具：十進位字串轉整數（成功=1/失敗=0），忽略前後空白 ---
@@ -104,26 +100,26 @@ static void at_cme(int code)
 }
 
 // ===== 工具：去空白 =====
-static char *ltrim(char *p)
-{
-  while (*p && isspace((unsigned char)*p))
-    p++;
-  return p;
-}
-static void rtrim(char *p)
-{
-  size_t n = strlen(p);
-  while (n && isspace((unsigned char)p[n - 1]))
-    p[--n] = '\0';
-}
+// static char *ltrim(char *p)
+// {
+//   while (*p && isspace((unsigned char)*p))
+//     p++;
+//   return p;
+// }
+// static void rtrim(char *p)
+// {
+//   size_t n = strlen(p);
+//   while (n && isspace((unsigned char)p[n - 1]))
+//     p[--n] = '\0';
+// }
 
 // ===== 內部：回報 IN 行 =====
-static void at_print_in_line(uint8_t in)
-{
-  char fmtbuf[16];
-  convert_io_state_str(in, INPUT_BITS, fmtbuf, LSB_IS_IN);
-  at_print_kv("+IN: ", fmtbuf);
-}
+// static void at_print_in_line(uint8_t in)
+// {
+//   char fmtbuf[16];
+//   convert_io_state_str(in, INPUT_BITS, fmtbuf, LSB_IS_IN);
+//   at_print_kv("+IN: ", fmtbuf);
+// }
 
 static void at_print_out_line(uint8_t out)
 {
@@ -133,7 +129,7 @@ static void at_print_out_line(uint8_t out)
 }
 
 // ===== 指令處理 =====
-static void cmd_AT()
+static void cmd_AT(void)
 {
   at_ok();
 }
@@ -142,6 +138,7 @@ static void cmd_ATI(char *arg)
 {
   (void)arg;
   at_print_kv("+MCU: ", "RL78/G12");
+  at_print_kv("+MODEL: ", g_model);
   at_print_kv("+FW: ", g_fw);
   at_ok();
 }
@@ -394,12 +391,6 @@ static void cmd_GINC(char *arg)
 }
 
 /*
-AT+RINC=[index]      查詢輸入狀態計數
-回應：
-+RINC: reset [index] counter to 0
-OK
-*/
-/*
 AT+RINC=[index]      重置單一輸入的計數器
 回應：
 +RINC: reset <index> counter to 0
@@ -418,12 +409,21 @@ static void cmd_RINC(char *arg)
     return;
   }
 
-  // 解析 index：1..8
+  // 解析 index：0..8
   uint32_t v = 0;
   const char *p = arg + 1;
-  if (!parse_u32_dec(p, &v) || v < 1u || v > 8u)
+  if (!parse_u32_dec(p, &v) || v > 8u)
   {
     at_cme(1);
+    return;
+  }
+
+  if (v == 0u)
+  {
+    // 重置全部
+    GPIO_ResetAllInputsCount();
+    at_puts("+RINC: reset all counters to 0");
+    at_ok();
     return;
   }
 
@@ -528,10 +528,10 @@ void at_parse_line(char *line)
 {
   // 去空白與 CRLF
   char *p = &receive_buffer[0];
-#if AT_ALLOW_LOWER
   for (char *q = p; *q; ++q)
+  {
     *q = (char)toupper((unsigned char)*q);
-#endif
+  }
   if (*p == '\0')
   {
     at_error_simple();
@@ -566,6 +566,6 @@ void at_parse_line(char *line)
 // ===== 公開 API =====
 void AT_Init(void)
 {
-  last_in = GPIO_GetInputs();
-  t_last_hb = millis();
+  // last_in = GPIO_GetInputs();
+  // t_last_hb = millis();
 }

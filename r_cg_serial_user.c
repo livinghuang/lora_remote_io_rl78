@@ -381,6 +381,34 @@ void uart0_callback_sendend(void)
     exit_crit();
 }
 
+/**
+ * @brief 檢查 UART 傳輸環狀緩衝區是否有資料，並在閒置時啟動傳輸。
+ *
+ * 這個函式應由：
+ * 1. 每次成功寫入資料到環狀緩衝區後呼叫。
+ * 2. 由定時器定期呼叫 (作為守衛機制)。
+ */
+void uart0_tx_check_and_start(void)
+{
+    enter_crit(); // 進入臨界區保護共享變數
+
+    if (!tx_busy) // 只有在沒有傳輸在進行時才檢查
+    {
+        uint16_t next = ring_contiguous_len_nolock();
+
+        if (next > 0)
+        {
+            // 啟動傳輸
+            tx_busy = true;
+            tx_last_chunk = next; // 記錄本次要傳送的長度
+            R_UART0_Send((uint8_t *)&tx_ring[tx_tail], next);
+        }
+        // 如果 next == 0，表示緩衝區為空，tx_busy 保持 false
+    }
+
+    exit_crit(); // 離開臨界區
+}
+
 int uart_send_message(const char *message, size_t len)
 {
     if (!message)

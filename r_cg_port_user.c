@@ -47,6 +47,7 @@ static uint8_t in_cnt[6];    // input count
 static uint32_t in_count[6]; // input stable count
 
 static uint8_t out_state; // 2-bit output
+
 /* End user code. Do not edit comment generated here */
 #include "r_cg_userdefine.h"
 
@@ -160,8 +161,19 @@ void GPIO_SetOutputs_State(uint8_t value)
   write_output_hw(out_state);
 }
 
-void GPIO_GetInputsCount(int index, uint32_t *count) { *count = in_count[index]; }
-void GPIO_ResetInputsCount(int index) { in_count[index] = 0; }
+void GPIO_GetInputsCount(int index, uint32_t *count)
+{
+  *count = in_count[index];
+}
+void GPIO_ResetInputsCount(int index)
+{
+  in_count[index] = 0;
+}
+void GPIO_ResetAllInputsCount(void)
+{
+  for (int i = 0; i < sizeof(in_count) / sizeof(in_count[0]); i++)
+    in_count[i] = 0;
+}
 
 void convert_io_state_str(uint8_t state, uint8_t bits, char *rst, bool LSB)
 {

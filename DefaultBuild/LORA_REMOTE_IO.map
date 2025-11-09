@@ -1,4 +1,4 @@
-Renesas Optimizing Linker (W3.07.00 )             28-Oct-2025 17:28:05
+Renesas Optimizing Linker (W3.07.00 )             09-Nov-2025 16:35:21
 
 *** Options ***
 
@@ -51,29 +51,29 @@ SECTION                            START      END         SIZE   ALIGN
 .monitor1
                                   000000ce  000000d7         a   1
 .const
-                                  00002000  0000213d       13e   2
+                                  00002000  00002165       166   2
 .text
-                                  0000213e  0000229f       162   1
+                                  00002166  000022c7       162   1
 .RLIB
-                                  000022a0  000022a0         0   1
+                                  000022c8  000022c8         0   1
 .SLIB
-                                  000022a0  000023d8       139   1
+                                  000022c8  00002400       139   1
 .textf
-                                  000023d9  000033d6       ffe   1
+                                  00002401  00003433      1033   1
 .constf
-                                  000033d8  000033d8         0   2
+                                  00003434  00003434         0   2
 .data
-                                  000033d8  000033ff        28   2
+                                  00003434  00003457        24   2
 .sdata
-                                  00003400  00003400         0   2
+                                  00003458  00003458         0   2
 .init_array
-                                  00003400  00003400         0   2
+                                  00003458  00003458         0   2
 .monitor2
                                   00003f00  00003fff       100   1
 .dataR
-                                  000ff900  000ff927        28   2
+                                  000ff900  000ff923        24   2
 .bss
-                                  000ff928  000ffdce       4a7   2
+                                  000ff924  000ffdca       4a7   2
 .sdataR
                                   000ffe20  000ffe20         0   2
 .sbss
@@ -81,9 +81,9 @@ SECTION                            START      END         SIZE   ALIGN
 
 *** Total Section Size ***
 
-RAMDATA SECTION:  000004cf Byte(s)
-ROMDATA SECTION:  000002f4 Byte(s)
-PROGRAM SECTION:  00001299 Byte(s)
+RAMDATA SECTION:  000004cb Byte(s)
+ROMDATA SECTION:  00000318 Byte(s)
+PROGRAM SECTION:  000012ce Byte(s)
 
 *** Symbol List ***
 
@@ -109,291 +109,295 @@ FILE=DefaultBuild\r_main.obj
 FILE=DefaultBuild\r_cg_serial_user.obj
                                   00002010  00002043        34
 FILE=DefaultBuild\at_parser.obj
-                                  00002044  0000213d        fa
-  _g_cmds@5
+                                  00002044  00002165       122
+  _g_cmds@3
                                   0000208e        36   data ,l         * 
 
 SECTION=.text
 FILE=DefaultBuild\cstart.obj
-                                  0000213e  000021b0        73
+                                  00002166  000021d8        73
   _start
-                                  0000213e         0   none ,g         * 
+                                  00002166         0   none ,g         * 
   _exit
-                                  000021ae         0   none ,g         * 
+                                  000021d6         0   none ,g         * 
   _atexit
-                                  000021b0         0   none ,g         * 
+                                  000021d8         0   none ,g         * 
 FILE=DefaultBuild\r_cg_wdt_user.obj
-                                  000021b1  000021b2         2
+                                  000021d9  000021da         2
   _r_wdt_interrupt@1
-                                  000021b1         2   func ,l         * 
+                                  000021d9         2   func ,l         * 
 FILE=DefaultBuild\r_cg_serial_user.obj
-                                  000021b3  00002260        ae
+                                  000021db  00002288        ae
   _r_uart0_interrupt_send@1
-                                  000021b3        2f   func ,l         * 
+                                  000021db        2f   func ,l         * 
   _uart0_interrupt_receive@1
-                                  000021e2        7f   func ,l         * 
+                                  0000220a        7f   func ,l         * 
 FILE=DefaultBuild\r_cg_timer_user.obj
-                                  00002261  0000229d        3d
+                                  00002289  000022c5        3d
   _r_tau0_channel0_interrupt@1
-                                  00002261         5   func ,l         * 
+                                  00002289         5   func ,l         * 
   _r_tau0_channel1_interrupt@1
-                                  00002266        17   func ,l         * 
+                                  0000228e        17   func ,l         * 
   _r_tau0_channel2_interrupt@1
-                                  0000227d        21   func ,l         * 
+                                  000022a5        21   func ,l         * 
 FILE=DefaultBuild\r_cg_it_user.obj
-                                  0000229e  0000229f         2
+                                  000022c6  000022c7         2
   _r_it_interrupt@1
-                                  0000229e         2   func ,l         * 
+                                  000022c6         2   func ,l         * 
 
 SECTION=.SLIB
 FILE=_COM_lmul
-                                  000022a0  000022c7        28
+                                  000022c8  000022ef        28
   __COM_lmul
-                                  000022a0         0   none ,g         * 
+                                  000022c8         0   none ,g         * 
 FILE=_COM_uidiv
-                                  000022c8  000022f1        2a
+                                  000022f0  00002319        2a
   __COM_uidiv
-                                  000022ca         0   none ,g         * 
-FILE=_COM_uirem
-                                  000022f2  0000231a        29
-  __COM_uirem
                                   000022f2         0   none ,g         * 
+FILE=_COM_uirem
+                                  0000231a  00002342        29
+  __COM_uirem
+                                  0000231a         0   none ,g         * 
 FILE=_COM_uldiv
-                                  0000231b  00002356        3c
+                                  00002343  0000237e        3c
   __COM_uldiv
-                                  00002320         0   none ,g         * 
+                                  00002348         0   none ,g         * 
 FILE=_COM_ulrem
-                                  00002357  00002390        3a
+                                  0000237f  000023b8        3a
   __COM_ulrem
-                                  00002359         0   none ,g         * 
+                                  00002381         0   none ,g         * 
 FILE=memcpy
-                                  00002391  000023a0        10
+                                  000023b9  000023c8        10
   _memcpy
-                                  00002391         0   none ,g         * 
+                                  000023b9         0   none ,g         * 
 FILE=memset
-                                  000023a1  000023ae         e
+                                  000023c9  000023d6         e
   _memset
-                                  000023a1         0   none ,g         * 
+                                  000023c9         0   none ,g         * 
 FILE=strcmp
-                                  000023af  000023bf        11
+                                  000023d7  000023e7        11
   _strcmp
-                                  000023af         0   none ,g         * 
+                                  000023d7         0   none ,g         * 
 FILE=strlen
-                                  000023c0  000023ca         b
+                                  000023e8  000023f2         b
   _strlen
-                                  000023c0         0   none ,g         * 
+                                  000023e8         0   none ,g         * 
 FILE=toupper
-                                  000023cb  000023d8         e
+                                  000023f3  00002400         e
   _toupper
-                                  000023cb         0   none ,g         * 
+                                  000023f3         0   none ,g         * 
 
 SECTION=.textf
 FILE=DefaultBuild\stkinit.obj
-                                  000023d9  0000241c        44
+                                  00002401  00002444        44
   _stkinit
-                                  000023d9         0   none ,g         * 
+                                  00002401         0   none ,g         * 
   LSTINIT1
-                                  000023e7         0   none ,l         * 
+                                  0000240f         0   none ,l         * 
   LSTINIT2
-                                  00002411         0   none ,l         * 
+                                  00002439         0   none ,l         * 
   LSTINIT3
-                                  0000241c         0   none ,l         * 
+                                  00002444         0   none ,l         * 
 FILE=DefaultBuild\r_main.obj
-                                  0000241d  0000250e        f2
+                                  00002445  0000252c        e8
   _main
-                                  0000241d        9b   func ,g         * 
+                                  00002445        91   func ,g         * 
   _R_MAIN_UserInit
-                                  000024b8        17   func ,g         * 
+                                  000024d6        17   func ,g         * 
   _global_data_init
-                                  000024cf        13   func ,g         * 
+                                  000024ed        13   func ,g         * 
   _delay_ms
-                                  000024e2        2d   func ,g         * 
+                                  00002500        2d   func ,g         * 
 FILE=DefaultBuild\r_systeminit.obj
-                                  0000250f  00002538        2a
+                                  0000252d  00002556        2a
   _R_Systeminit
-                                  0000250f        23   func ,g         * 
+                                  0000252d        23   func ,g         * 
   _hdwinit
-                                  00002532         7   func ,g         * 
+                                  00002550         7   func ,g         * 
 FILE=DefaultBuild\r_cg_cgc.obj
-                                  00002539  00002549        11
+                                  00002557  00002567        11
   _R_CGC_Create
-                                  00002539        11   func ,g         * 
+                                  00002557        11   func ,g         * 
 FILE=DefaultBuild\r_cg_cgc_user.obj
-                                  0000254a  0000254c         3
+                                  00002568  0000256a         3
   _R_CGC_Get_ResetSource
-                                  0000254a         3   func ,g         * 
+                                  00002568         3   func ,g         * 
 FILE=DefaultBuild\r_cg_wdt.obj
-                                  0000254d  00002560        14
+                                  0000256b  0000257e        14
   _R_WDT_Create
-                                  0000254d        10   func ,g         * 
+                                  0000256b        10   func ,g         * 
   _R_WDT_Restart
-                                  0000255d         4   func ,g         * 
+                                  0000257b         4   func ,g         * 
 FILE=DefaultBuild\r_cg_port.obj
-                                  00002561  00002572        12
+                                  0000257f  00002590        12
   _R_PORT_Create
-                                  00002561        12   func ,g         * 
+                                  0000257f        12   func ,g         * 
 FILE=DefaultBuild\r_cg_port_user.obj
-                                  00002573  00002750       1de
+                                  00002591  00002784       1f4
   _read_input_hw@1
-                                  00002573        37   func ,l         * 
+                                  00002591        37   func ,l         * 
   _write_output_hw@1
-                                  000025aa        1e   func ,l         * 
+                                  000025c8        1e   func ,l         * 
   _GPIO_Init
-                                  000025c8        26   func ,g         * 
+                                  000025e6        26   func ,g         * 
   _GPIO_Task_1ms
-                                  000025ee        9b   func ,g         * 
+                                  0000260c        9b   func ,g         * 
   _GPIO_GetInputs
-                                  00002689         6   func ,g         * 
+                                  000026a7         6   func ,g         * 
   _GPIO_GetOutputs
-                                  0000268f         6   func ,g         * 
+                                  000026ad         6   func ,g         * 
   _GPIO_SetOutputs
-                                  00002695        10   func ,g         * 
+                                  000026b3        10   func ,g         * 
   _GPIO_SetOutputs_State
-                                  000026a5         7   func ,g         * 
+                                  000026c3         7   func ,g         * 
   _GPIO_GetInputsCount
-                                  000026ac        11   func ,g         * 
+                                  000026ca        11   func ,g         * 
   _GPIO_ResetInputsCount
-                                  000026bd         b   func ,g         * 
+                                  000026db         b   func ,g         * 
+  _GPIO_ResetAllInputsCount
+                                  000026e6        16   func ,g         * 
   _convert_io_state_str
-                                  000026c8        89   func ,g         * 
+                                  000026fc        89   func ,g         * 
 FILE=DefaultBuild\r_cg_serial.obj
-                                  00002751  00002862       112
+                                  00002785  00002896       112
   _R_SAU0_Create
-                                  00002751        12   func ,g         * 
+                                  00002785        12   func ,g         * 
   _R_UART0_Create
-                                  00002763        7e   func ,g         * 
+                                  00002797        7e   func ,g         * 
   _R_UART0_Start
-                                  000027e1        26   func ,g         * 
+                                  00002815        26   func ,g         * 
   _R_UART0_Stop
-                                  00002807        1e   func ,g         * 
+                                  0000283b        1e   func ,g         * 
   _R_UART0_Receive
-                                  00002825        18   func ,g         * 
+                                  00002859        18   func ,g         * 
   _R_UART0_Send
-                                  0000283d        26   func ,g         * 
+                                  00002871        26   func ,g         * 
 FILE=DefaultBuild\r_cg_serial_user.obj
-                                  00002863  00002b1e       2bc
+                                  00002897  00002b77       2e1
   _r_uart0_callback_receiveend@1
-                                  00002863         4   func ,l         * 
+                                  00002897         4   func ,l         * 
   _r_uart0_callback_softwareoverrun@1
-                                  00002867         1   func ,l         * 
+                                  0000289b         1   func ,l         * 
   _r_uart0_callback_sendend@1
-                                  00002868         4   func ,l         * 
+                                  0000289c         4   func ,l         * 
   _r_uart0_callback_error@1
-                                  0000286c         1   func ,l         * 
+                                  000028a0         1   func ,l         * 
   _enter_crit@1
-                                  0000286d         4   func ,l         * 
+                                  000028a1         4   func ,l         * 
   _exit_crit@1
-                                  00002871         4   func ,l         * 
+                                  000028a5         4   func ,l         * 
   _ring_free_nolock@1
-                                  00002875         a   func ,l         * 
+                                  000028a9         a   func ,l         * 
   _ring_put_byte_nolock@1
-                                  0000287f        1b   func ,l         * 
+                                  000028b3        1b   func ,l         * 
   _ring_contiguous_len_nolock@1
-                                  0000289a        17   func ,l         * 
+                                  000028ce        17   func ,l         * 
   _uart_tx_kick_locked@1
-                                  000028b1        1f   func ,l         * 
+                                  000028e5        1f   func ,l         * 
   _uart_tx_init
-                                  000028d0        14   func ,g         * 
+                                  00002904        14   func ,g         * 
   _uart_tx_enqueue_frame
-                                  000028e4        70   func ,g         * 
+                                  00002918        70   func ,g         * 
   _uart0_callback_sendend
-                                  00002954        3a   func ,g         * 
+                                  00002988        3a   func ,g         * 
+  _uart0_tx_check_and_start
+                                  000029c2        25   func ,g         * 
   _uart_send_message
-                                  0000298e        18   func ,g         * 
+                                  000029e7        18   func ,g         * 
   _send_message_header@1
-                                  000029a6        32   func ,l         * 
+                                  000029ff        32   func ,l         * 
   _log_message
-                                  000029d8        81   func ,g         * 
+                                  00002a31        81   func ,g         * 
   _uart_sent_input_state
-                                  00002a59        7b   func ,g         * 
+                                  00002ab2        7b   func ,g         * 
   _uart_sent_at_command_response
-                                  00002ad4        4b   func ,g         * 
+                                  00002b2d        4b   func ,g         * 
 FILE=DefaultBuild\r_cg_timer.obj
-                                  00002b1f  00002c30       112
+                                  00002b78  00002c89       112
   _R_TAU0_Create
-                                  00002b1f        b2   func ,g         * 
+                                  00002b78        b2   func ,g         * 
   _R_TAU0_Channel0_Start
-                                  00002bd1        10   func ,g         * 
+                                  00002c2a        10   func ,g         * 
   _R_TAU0_Channel0_Stop
-                                  00002be1        10   func ,g         * 
+                                  00002c3a        10   func ,g         * 
   _R_TAU0_Channel1_Start
-                                  00002bf1        10   func ,g         * 
+                                  00002c4a        10   func ,g         * 
   _R_TAU0_Channel1_Stop
-                                  00002c01        10   func ,g         * 
+                                  00002c5a        10   func ,g         * 
   _R_TAU0_Channel2_Start
-                                  00002c11        10   func ,g         * 
+                                  00002c6a        10   func ,g         * 
   _R_TAU0_Channel2_Stop
-                                  00002c21        10   func ,g         * 
+                                  00002c7a        10   func ,g         * 
 FILE=DefaultBuild\r_cg_timer_user.obj
-                                  00002c31  00002c3c         c
+                                  00002c8a  00002c95         c
   _start_periodic_report_input_state
-                                  00002c31         5   func ,g         * 
+                                  00002c8a         5   func ,g         * 
   _millis
-                                  00002c36         7   func ,g         * 
+                                  00002c8f         7   func ,g         * 
 FILE=DefaultBuild\r_cg_it.obj
-                                  00002c3d  00002c6f        33
+                                  00002c96  00002cc8        33
   _R_IT_Create
-                                  00002c3d        19   func ,g         * 
+                                  00002c96        19   func ,g         * 
   _R_IT_Start
-                                  00002c56         d   func ,g         * 
+                                  00002caf         d   func ,g         * 
   _R_IT_Stop
-                                  00002c63         d   func ,g         * 
+                                  00002cbc         d   func ,g         * 
 FILE=DefaultBuild\at_parser.obj
-                                  00002c70  000033d6       767
+                                  00002cc9  00003433       76b
   _at_puts@1
-                                  00002c70         8   func ,l         * 
+                                  00002cc9         c   func ,l         * 
   _u16_to_dec@1
-                                  00002c78        7d   func ,l         * 
+                                  00002cd5        7d   func ,l         * 
   _parse_u32_dec@1
-                                  00002cf5        91   func ,l         * 
+                                  00002d52        91   func ,l         * 
   _at_print_kv@1
-                                  00002d86        58   func ,l         * 
+                                  00002de3        58   func ,l         * 
   _at_ok@1
-                                  00002dde         7   func ,l         * 
+                                  00002e3b         7   func ,l         * 
   _at_error_simple@1
-                                  00002de5         7   func ,l         * 
+                                  00002e42         7   func ,l         * 
   _at_cme@1
-                                  00002dec        59   func ,l         * 
+                                  00002e49        59   func ,l         * 
   _at_print_out_line@1
-                                  00002e45        1f   func ,l         * 
+                                  00002ea2        1f   func ,l         * 
   _cmd_AT@1
-                                  00002e64         4   func ,l         * 
+                                  00002ec1         4   func ,l         * 
   _cmd_ATI@1
-                                  00002e68        16   func ,l         * 
+                                  00002ec5        1f   func ,l         * 
   _cmd_GMR@1
-                                  00002e7e         d   func ,l         * 
+                                  00002ee4         d   func ,l         * 
   _cmd_PING@1
-                                  00002e8b        7f   func ,l         * 
+                                  00002ef1        7f   func ,l         * 
   _cmd_IN@1
-                                  00002f0a        87   func ,l         * 
+                                  00002f70        87   func ,l         * 
   _cmd_DBNC@1
-                                  00002f91        84   func ,l         * 
+                                  00002ff7        84   func ,l         * 
   _u32_to_dec@1
-                                  00003015        80   func ,l         * 
+                                  0000307b        80   func ,l         * 
   _u32_to_dec_pad@1
-                                  00003095        59   func ,l         * 
+                                  000030fb        59   func ,l         * 
   _cmd_GINC@1
-                                  000030ee        cf   func ,l         * 
+                                  00003154        cf   func ,l         * 
   _cmd_RINC@1
-                                  000031bd        d6   func ,l         * 
+                                  00003223        df   func ,l         * 
   _cmd_OUT@1
-                                  00003293        8a   func ,l         * 
+                                  00003302        8a   func ,l         * 
   _AT_SetVersion
-                                  0000331d        12   func ,g         * 
+                                  0000338c        12   func ,g         * 
   _at_parse_line
-                                  0000332f        95   func ,g         * 
+                                  0000339e        95   func ,g         * 
   _AT_Init
-                                  000033c4        13   func ,g         * 
+                                  00003433         1   func ,g         * 
 
 SECTION=.data
 FILE=DefaultBuild\r_main.obj
-                                  000033d8  000033e1         a
+                                  00003434  0000343f         c
 FILE=DefaultBuild\r_cg_serial_user.obj
-                                  000033e2  000033eb         a
+                                  00003440  00003449         a
 FILE=DefaultBuild\r_cg_timer_user.obj
-                                  000033ec  000033f1         6
+                                  0000344a  0000344f         6
 FILE=DefaultBuild\at_parser.obj
-                                  000033f2  000033ff         e
+                                  00003450  00003457         8
 
 SECTION=.monitor2
 FILE=rlink_generates_02
@@ -401,120 +405,118 @@ FILE=rlink_generates_02
 
 SECTION=.dataR
 FILE=DefaultBuild\r_main.obj
-                                  000ff900  000ff909         a
+                                  000ff900  000ff90b         c
   _system_log_level
                                   000ff900         1   data ,g         * 
   _global_cfg
                                   000ff902         6   data ,g         * 
   _rpt_cnt@1@main
                                   000ff908         2   data ,l         * 
+  _counter@2@main
+                                  000ff90a         2   data ,l         * 
 FILE=DefaultBuild\r_cg_serial_user.obj
-                                  000ff90a  000ff913         a
+                                  000ff90c  000ff915         a
   _g_uart0_send_busy
-                                  000ff90a         1   data ,g         * 
+                                  000ff90c         1   data ,g         * 
   _uart0_receive_end
-                                  000ff90b         1   data ,g         * 
+                                  000ff90d         1   data ,g         * 
   _tx_head@2
-                                  000ff90c         2   data ,l         * 
-  _tx_tail@3
                                   000ff90e         2   data ,l         * 
+  _tx_tail@3
+                                  000ff910         2   data ,l         * 
   _tx_busy@4
-                                  000ff910         1   data ,l         * 
+                                  000ff912         1   data ,l         * 
   _tx_last_chunk@5
-                                  000ff912         2   data ,l         * 
+                                  000ff914         2   data ,l         * 
 FILE=DefaultBuild\r_cg_timer_user.obj
-                                  000ff914  000ff919         6
+                                  000ff916  000ff91b         6
   _timer_constperiod_event
-                                  000ff914         1   data ,g         * 
+                                  000ff916         1   data ,g         * 
   _timer_ms_event
-                                  000ff915         1   data ,g         * 
+                                  000ff917         1   data ,g         * 
   _millis_count@1
-                                  000ff916         4   data ,l         * 
+                                  000ff918         4   data ,l         * 
 FILE=DefaultBuild\at_parser.obj
-                                  000ff91a  000ff927         e
+                                  000ff91c  000ff923         8
   _g_model@1
-                                  000ff91a         2   data ,l         * 
-  _g_fw@2
                                   000ff91c         2   data ,l         * 
-  _t_last_hb@3
-                                  000ff91e         4   data ,l         * 
-  _last_in@4
-                                  000ff922         1   data ,l         * 
-  _v@6@cmd_PING@1
-                                  000ff924         4   data ,l         * 
+  _g_fw@2
+                                  000ff91e         2   data ,l         * 
+  _v@4@cmd_PING@1
+                                  000ff920         4   data ,l         * 
 
 SECTION=.bss
 FILE=DefaultBuild\r_main.obj
-                                  000ff928  000ff9aa        83
+                                  000ff924  000ff9a6        83
   _global_data
-                                  000ff928         3   data ,g         * 
+                                  000ff924         3   data ,g         * 
   _receive_buffer
-                                  000ff92b        80   data ,g         * 
+                                  000ff927        80   data ,g         * 
 FILE=DefaultBuild\r_cg_port_user.obj
-                                  000ff9ac  000ff9cc        21
+                                  000ff9a8  000ff9c8        21
   _in_raw@1
-                                  000ff9ac         1   data ,l         * 
+                                  000ff9a8         1   data ,l         * 
   _in_stable@2
-                                  000ff9ad         1   data ,l         * 
+                                  000ff9a9         1   data ,l         * 
   _in_cnt@3
-                                  000ff9ae         6   data ,l         * 
+                                  000ff9aa         6   data ,l         * 
   _in_count@4
-                                  000ff9b4        18   data ,l         * 
+                                  000ff9b0        18   data ,l         * 
   _out_state@5
-                                  000ff9cc         1   data ,l         * 
+                                  000ff9c8         1   data ,l         * 
 FILE=DefaultBuild\r_cg_serial.obj
-                                  000ff9ce  000ff9d7         a
+                                  000ff9ca  000ff9d3         a
   _gp_uart0_tx_address
-                                  000ff9ce         2   data ,g         * 
+                                  000ff9ca         2   data ,g         * 
   _g_uart0_tx_count
-                                  000ff9d0         2   data ,g         * 
+                                  000ff9cc         2   data ,g         * 
   _gp_uart0_rx_address
-                                  000ff9d2         2   data ,g         * 
+                                  000ff9ce         2   data ,g         * 
   _g_uart0_rx_count
-                                  000ff9d4         2   data ,g         * 
+                                  000ff9d0         2   data ,g         * 
   _g_uart0_rx_length
-                                  000ff9d6         2   data ,g         * 
+                                  000ff9d2         2   data ,g         * 
 FILE=DefaultBuild\r_cg_serial_user.obj
-                                  000ff9d8  000ffdce       3f7
+                                  000ff9d4  000ffdca       3f7
   _tx_ring@1
-                                  000ff9d8       100   data ,l         * 
+                                  000ff9d4       100   data ,l         * 
   _payload@6@log_message
-                                  000ffad8        fd   data ,l         * 
+                                  000ffad4        fd   data ,l         * 
   _payload@7@uart_sent_input_state
-                                  000ffbd5        fd   data ,l         * 
+                                  000ffbd1        fd   data ,l         * 
   _payload@8@uart_sent_at_command_response
-                                  000ffcd2        fd   data ,l         * 
+                                  000ffcce        fd   data ,l         * 
 
 Absolute value symbols
 FILE=rlink_generates_04
   __s.text
-                                  0000213e         0   none ,g         * 
+                                  00002166         0   none ,g         * 
   __e.text
-                                  000022a0         0   none ,g         * 
+                                  000022c8         0   none ,g         * 
   __s.textf
-                                  000023d9         0   none ,g         * 
+                                  00002401         0   none ,g         * 
   __e.textf
-                                  000033d7         0   none ,g         * 
+                                  00003434         0   none ,g         * 
   __s.const
                                   00002000         0   none ,g         * 
   __e.const
-                                  0000213e         0   none ,g         * 
+                                  00002166         0   none ,g         * 
   __s.constf
-                                  000033d8         0   none ,g         * 
+                                  00003434         0   none ,g         * 
   __e.constf
-                                  000033d8         0   none ,g         * 
+                                  00003434         0   none ,g         * 
   __s.data
-                                  000033d8         0   none ,g         * 
+                                  00003434         0   none ,g         * 
   __e.data
-                                  00003400         0   none ,g         * 
+                                  00003458         0   none ,g         * 
   __s.sdata
-                                  00003400         0   none ,g         * 
+                                  00003458         0   none ,g         * 
   __e.sdata
-                                  00003400         0   none ,g         * 
+                                  00003458         0   none ,g         * 
   __s.bss
-                                  000ff928         0   none ,g         * 
+                                  000ff924         0   none ,g         * 
   __e.bss
-                                  000ffdcf         0   none ,g         * 
+                                  000ffdcb         0   none ,g         * 
   __s.sbss
                                   000ffe20         0   none ,g         * 
   __e.sbss
@@ -522,23 +524,23 @@ FILE=rlink_generates_04
   __s.dataR
                                   000ff900         0   none ,g         * 
   __e.dataR
-                                  000ff928         0   none ,g         * 
+                                  000ff924         0   none ,g         * 
   __s.sdataR
                                   000ffe20         0   none ,g         * 
   __e.sdataR
                                   000ffe20         0   none ,g         * 
   __s.init_array
-                                  00003400         0   none ,g         * 
+                                  00003458         0   none ,g         * 
   __e.init_array
-                                  00003400         0   none ,g         * 
+                                  00003458         0   none ,g         * 
   __s.RLIB
-                                  000022a0         0   none ,g         * 
+                                  000022c8         0   none ,g         * 
   __e.RLIB
-                                  000022a0         0   none ,g         * 
+                                  000022c8         0   none ,g         * 
   __s.SLIB
-                                  000022a0         0   none ,g         * 
+                                  000022c8         0   none ,g         * 
   __e.SLIB
-                                  000023d9         0   none ,g         * 
+                                  00002401         0   none ,g         * 
   __s.option_byte
                                   000000c0         0   none ,g         * 
   __e.option_byte

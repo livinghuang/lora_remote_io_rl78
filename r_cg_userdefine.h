@@ -1,30 +1,30 @@
 /***********************************************************************************************************************
-* DISCLAIMER
-* This software is supplied by Renesas Electronics Corporation and is only intended for use with Renesas products.
-* No other uses are authorized. This software is owned by Renesas Electronics Corporation and is protected under all
-* applicable laws, including copyright laws. 
-* THIS SOFTWARE IS PROVIDED "AS IS" AND RENESAS MAKES NO WARRANTIES REGARDING THIS SOFTWARE, WHETHER EXPRESS, IMPLIED
-* OR STATUTORY, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-* NON-INFRINGEMENT.  ALL SUCH WARRANTIES ARE EXPRESSLY DISCLAIMED.TO THE MAXIMUM EXTENT PERMITTED NOT PROHIBITED BY
-* LAW, NEITHER RENESAS ELECTRONICS CORPORATION NOR ANY OF ITS AFFILIATED COMPANIES SHALL BE LIABLE FOR ANY DIRECT,
-* INDIRECT, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES FOR ANY REASON RELATED TO THIS SOFTWARE, EVEN IF RENESAS OR
-* ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-* Renesas reserves the right, without notice, to make changes to this software and to discontinue the availability 
-* of this software. By using this software, you agree to the additional terms and conditions found by accessing the 
-* following link:
-* http://www.renesas.com/disclaimer
-*
-* Copyright (C) 2011, 2023 Renesas Electronics Corporation. All rights reserved.
-***********************************************************************************************************************/
+ * DISCLAIMER
+ * This software is supplied by Renesas Electronics Corporation and is only intended for use with Renesas products.
+ * No other uses are authorized. This software is owned by Renesas Electronics Corporation and is protected under all
+ * applicable laws, including copyright laws.
+ * THIS SOFTWARE IS PROVIDED "AS IS" AND RENESAS MAKES NO WARRANTIES REGARDING THIS SOFTWARE, WHETHER EXPRESS, IMPLIED
+ * OR STATUTORY, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NON-INFRINGEMENT.  ALL SUCH WARRANTIES ARE EXPRESSLY DISCLAIMED.TO THE MAXIMUM EXTENT PERMITTED NOT PROHIBITED BY
+ * LAW, NEITHER RENESAS ELECTRONICS CORPORATION NOR ANY OF ITS AFFILIATED COMPANIES SHALL BE LIABLE FOR ANY DIRECT,
+ * INDIRECT, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES FOR ANY REASON RELATED TO THIS SOFTWARE, EVEN IF RENESAS OR
+ * ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+ * Renesas reserves the right, without notice, to make changes to this software and to discontinue the availability
+ * of this software. By using this software, you agree to the additional terms and conditions found by accessing the
+ * following link:
+ * http://www.renesas.com/disclaimer
+ *
+ * Copyright (C) 2011, 2023 Renesas Electronics Corporation. All rights reserved.
+ ***********************************************************************************************************************/
 
 /***********************************************************************************************************************
-* File Name    : r_cg_userdefine.h
-* Version      : CodeGenerator for RL78/G12 V2.04.07.02 [17 Nov 2023]
-* Device(s)    : R5F1026A
-* Tool-Chain   : CCRL
-* Description  : This file includes user definition.
-* Creation Date: 2025/10/28
-***********************************************************************************************************************/
+ * File Name    : r_cg_userdefine.h
+ * Version      : CodeGenerator for RL78/G12 V2.04.07.02 [17 Nov 2023]
+ * Device(s)    : R5F1026A
+ * Tool-Chain   : CCRL
+ * Description  : This file includes user definition.
+ * Creation Date: 2025/10/28
+ ***********************************************************************************************************************/
 
 #ifndef _USER_DEF_H
 #define _USER_DEF_H
@@ -38,6 +38,8 @@ User definitions
 #include <stdio.h>
 #include <string.h>
 #include <stdbool.h>
+#include "at_parser.h"
+
 // Here is the global marco
 #define WDT
 #define LOW 0
@@ -100,10 +102,10 @@ extern uint8_t receive_buffer[128];
 
 typedef struct
 {
-  uint16_t rpt_ms; // 心跳?�報?��?�?=?��?
+  uint16_t rpt_ms; // 心跳?�報?��?�?=?��?
   uint8_t urc_en;  // 1=輸入變�??��?上報
   uint8_t debounce_ms;
-  uint8_t out_state; // ?��?輸出（bit0=OUT1, bit1=OUT2�?
+  uint8_t out_state; // ?��?輸出（bit0=OUT1, bit1=OUT2�?
 } at_config_t;
 
 extern at_config_t global_cfg;
@@ -121,7 +123,6 @@ void start_periodic_report_input_state(void);
 
 uint32_t millis(void);
 
-void AT_Task_1ms(void);
 void delay_ms(uint16_t ms);
 
 void uart_tx_init(void);
@@ -129,7 +130,10 @@ void uart_tx_init(void);
 uint8_t GPIO_GetInputs(void);  // bit0=IN1 ... bit5=IN6
 uint8_t GPIO_GetOutputs(void); // bit0=OUT1, bit1=OUT2
 void GPIO_SetOutputs(uint8_t mask, uint8_t value);
-uint8_t config_get_debounce_ms(void);
-bool config_set_debounce_ms(uint8_t ms);
+void uart0_tx_check_and_start(void);
+
+void GPIO_GetInputsCount(int index, uint32_t *count);
+void GPIO_ResetAllInputsCount(void);
+void GPIO_ResetInputsCount(int index);
 /* End user code. Do not edit comment generated here */
 #endif

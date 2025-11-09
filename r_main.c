@@ -37,7 +37,6 @@ Includes
 #include "r_cg_wdt.h"
 #include "r_cg_it.h"
 /* Start user code for include. Do not edit comment generated here */
-// #include "queue.h"
 /* End user code. Do not edit comment generated here */
 #include "r_cg_userdefine.h"
 
@@ -76,6 +75,7 @@ at_config_t global_cfg = {
 
 uint8_t receive_buffer[128];
 void global_data_init(void);
+void AT_Init(void);
 /* End user code. Do not edit comment generated here */
 void R_MAIN_UserInit(void);
 
@@ -121,6 +121,13 @@ void main(void)
                     uart_sent_input_state(MESSAGE_PERIODIC_MESSAGE, GPIO_GetInputs());
                 }
             }
+            static int counter = 0;
+            if (counter >= 50)
+            {
+                counter = 0;
+                uart0_tx_check_and_start();
+            }
+            counter++;
         }
     }
     /* End user code. Do not edit comment generated here */

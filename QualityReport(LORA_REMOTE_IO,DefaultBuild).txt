@@ -1,13 +1,13 @@
 QualityReport
-2025年11月6日 上午 05:45:23
+2025年11月9日 下午 04:40:05
 
 ------ Start build(LORA_REMOTE_IO, DefaultBuild) ------
 ------ Build ended(Error:0, Warning:0)(LORA_REMOTE_IO, DefaultBuild) ------
 
 
 --- SHA1 hash value of output files ---
-C:\Users\living\Documents\LORA_REMOTE_IO\DefaultBuild\LORA_REMOTE_IO.abs: 4eaa7438eafbb79a1e323730b4e75a1121bd3fe8
-C:\Users\living\Documents\LORA_REMOTE_IO\DefaultBuild\LORA_REMOTE_IO.mot: 9f5267126b997f851bc8864a224b8333a2f3da2a
+C:\Users\living\Documents\LORA_REMOTE_IO\DefaultBuild\LORA_REMOTE_IO.abs: 6cb97c60099f0d289a2a47543e92501d27f2ffe6
+C:\Users\living\Documents\LORA_REMOTE_IO\DefaultBuild\LORA_REMOTE_IO.mot: 60b3100ea7e496ea3f4aa874195b926b53f70781
 
 
 --- System Information ---
@@ -33,13 +33,13 @@ C:\Users\living\Documents\LORA_REMOTE_IO\DefaultBuild\LORA_REMOTE_IO.mot: 9f5267
  C:\Program Files (x86)\Renesas Electronics\CS+\CC
 *Memory Usage
  *Private Working Set
-  378 MB
+  474 MB
  *Number of GDI Objects
-  2364
+  2348
  *Number of USER Objects
-  1363
+  1398
  *Opened Files
-  7 editors, 7 files, 68 KB
+  8 editors, 8 files, 74 KB
 
 --- Build Tool Plug-in Information ---
 RH850 Build tool CC-RH Plug-in
